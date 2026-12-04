@@ -5,6 +5,11 @@
 ### Added
 
 - Added `RequestError.sessionNotFound`: the ACP `-32002` not-found error for a session-scoped request, carrying `data.sessionId`.
+## [19.4.3] - 2026-12-04
+
+### Breaking Changes
+
+- Replaced the stderr guard (`suppressTerminalStderr`, `restoreTerminalStderr`, `setStderrRedirectTarget`, `isTerminalStderrSuppressed`) with the terminal output guard (`guardTerminalOutput`, `releaseTerminalOutput`, `setTerminalOutputRedirectTarget`, `isTerminalOutputGuarded`, `terminalOutputFd`), which can also keep stdout off the terminal
 
 ## [19.4.2] - 2026-12-03
 
