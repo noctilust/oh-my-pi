@@ -15,6 +15,12 @@
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
 
+## [19.4.7] - 2026-12-06
+
+### Fixed
+
+- Fixed Claude models behind a LiteLLM proxy getting no prompt caching: requests now carry Anthropic `cache_control` breakpoints, which the proxy forwards ([#19927](https://github.com/can1357/oh-my-pi/pull/19927) by [@cassfij](https://github.com/cassfij))
+
 ## [19.4.6] - 2026-12-06
 
 ### Fixed
