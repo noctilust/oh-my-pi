@@ -15,6 +15,12 @@
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
 
+## [19.4.8] - 2026-12-07
+
+### Fixed
+
+- Fixed the thinking levels offered for local Qwen4 models on llama.cpp, LM Studio, and vLLM-compatible engines: `low`, `high`, and `xhigh` are now available instead of the previous options that included the unsupported `medium` level ([#22030](https://github.com/can1357/oh-my-pi/issues/22030)).
+
 ## [19.4.7] - 2026-12-06
 
 ### Fixed
