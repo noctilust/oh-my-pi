@@ -15,6 +15,14 @@
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
 
+## [19.4.9] - 2026-12-08
+
+### Fixed
+
+- Fixed Gemini models on OpenRouter losing text that accompanies structured tool results.
+- Fixed Claude models on OpenRouter showing spurious “reasoning unavailable” messages or repeating reasoning across tool-call turns.
+- Fixed Antigravity CLI plan usage showing $0 instead of the equivalent pay-as-you-go cost based on model API list prices.
+
 ## [19.4.8] - 2026-12-07
 
 ### Fixed
