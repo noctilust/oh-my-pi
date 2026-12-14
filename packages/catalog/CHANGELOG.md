@@ -15,6 +15,13 @@
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
 
+## [19.6.1] - 2026-12-14
+
+### Fixed
+
+- Fixed `omp stats` and other model views showing Gemini 4 Argon, Carbon, Hydrogen, and Neon as a single unclassified family instead of labeling each family by name.
+- Fixed the `ollama-cloud` model picker listing retired models that returned HTTP 410 errors. It now shows only models Ollama currently lists ([#22825](https://github.com/can1357/oh-my-pi/issues/22825)).
+
 ## [19.6.0] - 2026-12-12
 
 ### Added
