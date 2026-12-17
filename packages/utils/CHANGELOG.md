@@ -5,6 +5,12 @@
 ### Added
 
 - Added `RequestError.sessionNotFound`: the ACP `-32002` not-found error for a session-scoped request, carrying `data.sessionId`.
+## [19.8.0] - 2026-12-17
+
+### Changed
+
+- `browsers.install()` now resumes an interrupted browser download instead of starting over.
+
 ## [19.7.0] - 2026-12-15
 
 ### Fixed
