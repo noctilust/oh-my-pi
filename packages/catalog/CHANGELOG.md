@@ -15,6 +15,21 @@
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
 
+## [19.8.0] - 2026-12-17
+
+### Added
+
+- Added jev-1.16 to the catalog, served through Stencil and OpenRouter
+- Added the `stencil` provider for the omp pass. It discovers models from Stencil Cloud, uses each vendor’s native API, and supports `jev-*` judge models. Set `STENCIL_CLOUD_URL` to use a different Stencil Cloud deployment.
+- GPT-6.3 Astra on the omp pass now advertises audio input support, even when using the bundled catalog offline.
+- Added the `supports-delta-tunnel` provider rule to indicate support for the WebSocket delta tunnel at `/v1/tunnel`. Stencil enables this rule.
+
+### Changed
+
+- Default model selection for the smol, slow, and judge roles now prefers Stencil-hosted models
+- Stencil now appears first in `/login`, without the “invite only” label.
+- New sessions reuse the previously downloaded model catalog when it hasn’t changed, avoiding another download.
+
 ## [19.7.1] - 2026-12-17
 
 ### Added

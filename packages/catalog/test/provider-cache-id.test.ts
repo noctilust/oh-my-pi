@@ -25,6 +25,7 @@ test("lightweight cache resolver matches scoped descriptor inputs", () => {
 		{ providerId: "opencode-go", baseUrl: "https://opencode.example/go" },
 		{ providerId: "opencode-zen", baseUrl: "https://opencode.example/zen/v1/" },
 		{ providerId: "vllm", baseUrl: "http://vllm.example:8000/v1" },
+		{ providerId: "stencil", baseUrl: "https://pass.example/team/v1" },
 	] as const;
 	for (const { providerId, baseUrl } of cases) {
 		const descriptor = PROVIDER_DESCRIPTORS.find(candidate => candidate.providerId === providerId);
@@ -38,6 +39,7 @@ test("lightweight cache resolver matches scoped descriptor inputs", () => {
 test.each([
 	["litellm", "https://proxy.example/team/v1", "https://proxy.example/team/v1/", "https://proxy.example/other/v1"],
 	["muse-code", "https://api.meta.ai/v1", "https://api.meta.ai/v1", "https://proxy.example/meta/v1"],
+	["stencil", "https://pass.example/team", "https://pass.example/team/v1/", "https://pass.example/other"],
 	["cursor", "https://api2.cursor.sh/", "https://api2.cursor.sh", "https://cursor-proxy.example"],
 ])(
 	"%s cache scope isolates credentials and endpoints without exposing the key",
