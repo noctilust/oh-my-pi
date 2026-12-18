@@ -20,6 +20,7 @@
 ### Changed
 
 - omp pass (`stencil`) models now carry their list prices and are marked included in the pass
+- The omp pass (`stencil`) default model is now DeepSeek V4.1 Flash instead of Gemini 4 Neon
 
 ### Fixed
 
