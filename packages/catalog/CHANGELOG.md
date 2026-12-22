@@ -5,12 +5,6 @@
 ### Added
 
 - Added Nebius Token Factory (`nebius`) with `/login nebius` or `NEBIUS_API_KEY`, serverless and dedicated model discovery, roster-driven reasoning and native tool support from `supported_features`, MiniMax effort tiers from `low` through `max` with `none` to disable thinking on M3.1, and embedding SKUs excluded from chat models
-
-### Fixed
-
-- Fixed Nebius Token Factory's default model naming `deepseek-ai/DeepSeek-V4-Flash-0731` after the serverless roster retired it, along with the undated `DeepSeek-V4.1-Flash` and `DeepSeek-V4-Pro` ids; the default is now the public `deepseek-ai/DeepSeek-V4.1-Flash-1017` snapshot, which `providers/nebius.kdl` also seeds so the credential-scoped bundle keeps that reference row when the shared catalog drops it
-- Model generation now verifies each credential-scoped provider's `default-model` against its live roster when credentials are available, so a retired default fails the regeneration instead of staying silently bundled
-- Fixed Gemini 4 Argon, Carbon and Hydrogen on the Gemini API and Vertex AI stopping long answers at 32,768 or 65,536 output tokens, often before any visible text; they now allow up to 262,144, so long answers continue past the first segment ([#19081](https://github.com/can1357/oh-my-pi/pull/19081) by [@eggpeat](https://github.com/eggpeat)).
 - Added ArkaneCloud provider: `/login arkanecloud` with `ARKANECLOUD_API_KEY`, models and prices discovered live per API key ([#20506](https://github.com/can1357/oh-my-pi/pull/20506) by [@Randyopo](https://github.com/Randyopo))
 - Added `xai-oauth/grok-voice-transcribe-2.0` (SuperGrok speech-to-text on `api.x.ai/v1/stt`, through the new `xai-stt` runner API) ([#19184](https://github.com/can1357/oh-my-pi/pull/19184) by [@Xytronix](https://github.com/Xytronix))
 - Added Refuseless (`refuseless`) with abliterated and standard open-weight models, live model discovery from `https://api.refuseless.com/v1/models`, and `/login refuseless` (`REFUSELESS_API_KEY`)
@@ -18,19 +12,38 @@
 - Added Gemini Decision 2 as a judge model on Stencil Cloud, up to 1,000 questions per request.
 - Added Claude Opus 5.6 on OpenCode Console, and Claude Opus 5.6 and Sonnet 5.6 on Command Code, to the bundled catalog.
 
+### Fixed
+
+- Fixed Nebius Token Factory's default model naming `deepseek-ai/DeepSeek-V4-Flash-0731` after the serverless roster retired it, along with the undated `DeepSeek-V4.1-Flash` and `DeepSeek-V4-Pro` ids; the default is now the public `deepseek-ai/DeepSeek-V4.1-Flash-1017` snapshot, which `providers/nebius.kdl` also seeds so the credential-scoped bundle keeps that reference row when the shared catalog drops it
+- Model generation now verifies each credential-scoped provider's `default-model` against its live roster when credentials are available, so a retired default fails the regeneration instead of staying silently bundled
+- Fixed Gemini 4 Argon, Carbon and Hydrogen on the Gemini API and Vertex AI stopping long answers at 32,768 or 65,536 output tokens, often before any visible text; they now allow up to 262,144, so long answers continue past the first segment ([#19081](https://github.com/can1357/oh-my-pi/pull/19081) by [@eggpeat](https://github.com/eggpeat)).
+
 ### Changed
 
 - Changed the default model to Claude Opus 5.6 on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM and Bifrost, and to Claude Sonnet 5.6 on Command Code. The `slow` role now tries Opus 5.6 before Opus 5.5.
+
+## [19.8.10] - 2026-12-22
+
+### Added
+
 - Added the `fireworks-nexus` provider: the `auto` router plus the open models and serving lanes your Nexus plan includes ([#23851](https://github.com/can1357/oh-my-pi/pull/23851) by [@eggpeat](https://github.com/eggpeat)).
+- Added Kimi K3.2 Flash support on Kimi Code (`k3.2-flash`) and the Moonshot API (`kimi-k3.2-flash`): official list pricing ($0.30/$1.20 per MTok, $0.006 cache read, $0.30 5m cache write), a 131K output cap, canonical score aliasing, and K3's reasoning and wire contract ([#23890](https://github.com/can1357/oh-my-pi/pull/23890) by [@eggpeat](https://github.com/eggpeat)).
 
-### Fixed
-
-- Ollama Cloud and local Ollama decision models such as `clef-2:35b-a3b` are now listed as judge models instead of chat models ([#23859](https://github.com/can1357/oh-my-pi/issues/23859)).
 ### Changed
 
 - The `slow` and `advisor` roles now default to GPT-6.3 Astra on Codex logins, and to GPT-6.2 Sol instead of GPT-5.6 Sol elsewhere. Both try Kimi K3.1 Pro before K3.
 - The `slow` role now tries Claude Opus 5.6 before Fable 5.2. `advisor` still prefers Fable 5.2, so on Claude-only logins it reviews with a different model than the default Opus 5.6.
 - The `smol` role now uses GPT-6 Luna instead of GPT-5.3 Codex Spark on OpenAI API keys and instead of GPT-5.6 Luna on Codex, and tries Gemini 3.5 Flash-Lite instead of 3.1 Flash-Lite.
+
+### Fixed
+
+- Ollama Cloud and local Ollama decision models such as `clef-2:35b-a3b` are now listed as judge models instead of chat models ([#23859](https://github.com/can1357/oh-my-pi/issues/23859)).
+- Long Muse requests through Meta and Muse Code no longer hit spurious context-overflow errors and compaction: omp now leaves enough room below the context window when it lowers the requested output ([#23895](https://github.com/can1357/oh-my-pi/pull/23895) by [@iliaal](https://github.com/iliaal)).
+- Devin's quota tiers list SWE-2.1, SWE-2 and SWE-2 Flash as the pool Pro, Max and Teams plans do not meter ([#23392](https://github.com/can1357/oh-my-pi/pull/23392) by [@Xytronix](https://github.com/Xytronix)).
+- New dated DeepSeek V4.1 Flash snapshots on Alibaba Token Plan now get their 1M context window and 384K output limit, so auto-compaction works on them ([#23593](https://github.com/can1357/oh-my-pi/pull/23593) by [@niteshmanav](https://github.com/niteshmanav)).
+- Fixed GitHub Copilot `mai-code-2-flash` failing with HTTP 400 on MCP routing hints and other requests that set a temperature ([#23876](https://github.com/can1357/oh-my-pi/issues/23876)).
+- Fixed auto-compaction never running, and images not being sent, on a Claude model newer than your omp version ([#23844](https://github.com/can1357/oh-my-pi/pull/23844) by [@will-bogusz](https://github.com/will-bogusz))
+- Devin's quota tiers list SWE-2.1, SWE-2 and SWE-2 Flash as the pool Pro, Max and Teams plans do not meter ([#23392](https://github.com/can1357/oh-my-pi/pull/23392) by [@Xytronix](https://github.com/Xytronix))
 
 ## [19.8.9] - 2026-12-22
 
