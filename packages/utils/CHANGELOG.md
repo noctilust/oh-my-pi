@@ -5,6 +5,11 @@
 ### Added
 
 - Added `RequestError.sessionNotFound`: the ACP `-32002` not-found error for a session-scoped request, carrying `data.sessionId`.
+## [19.8.7] - 2026-12-21
+
+### Added
+
+- Added `prompt.blocks(source)` to list the names of all `{% block %}` and `{% slot %}` anchors declared in a template.
 
 ## [19.8.3] - 2026-12-19
 
