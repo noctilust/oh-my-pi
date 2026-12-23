@@ -22,6 +22,14 @@
 
 - Changed the default model to Claude Opus 5.6 on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM and Bifrost, and to Claude Sonnet 5.6 on Command Code. The `slow` role now tries Opus 5.6 before Opus 5.5.
 
+## [19.8.11] - 2026-12-23
+
+### Added
+
+- Added the `side-turn-cache` compatibility axis (`"always"`, `"turn-end"`, or `"never"`) to declare whether forked side turns share the live conversation's prompt cache, defaulting `antigravity-acp` to `"turn-end"` ([#23932](https://github.com/can1357/oh-my-pi/issues/23932)).
+- Added the `handoff-session` compatibility axis (`"fork"` or `"live"`, default `"fork"`) for stateful providers that rebuild from each request's `context` ([#23945](https://github.com/can1357/oh-my-pi/issues/23945)).
+- `pi-native` gateways now report each model's `side-turn-cache` and `handoff-session` policy and whether it rejects output caps, so clients configured only through `models.yml` follow them ([#23945](https://github.com/can1357/oh-my-pi/issues/23945)).
+
 ## [19.8.10] - 2026-12-22
 
 ### Added
