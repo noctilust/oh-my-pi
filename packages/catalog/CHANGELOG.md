@@ -22,6 +22,20 @@
 
 - Changed the default model to Claude Opus 5.6 on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM and Bifrost, and to Claude Sonnet 5.6 on Command Code. The `slow` role now tries Opus 5.6 before Opus 5.5.
 
+## [19.8.13] - 2026-12-24
+
+### Added
+
+- Added `supportsDoses` to identify models whose host accepts neuron doses, and a `dose-presets` rule for defining named doses per model.
+
+### Changed
+
+- `/login neuralwatt` now opens the Neuralwatt API key page before prompting for a key ([#23930](https://github.com/can1357/oh-my-pi/pull/23930) by [@thmtz](https://github.com/thmtz)).
+
+### Fixed
+
+- Fixed HTTP 400 errors in auxiliary requests to the bundled `mistral-5-nano` and `mistral-5-flash` models when reasoning effort is set ([#23711](https://github.com/can1357/oh-my-pi/issues/23711)).
+
 ## [19.8.12] - 2026-12-23
 
 ### Added
