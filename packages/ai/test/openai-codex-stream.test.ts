@@ -982,11 +982,15 @@ describe("openai-codex streaming", () => {
 
 	it("waits for caller abort when SSE streams only no-progress status events", async () => {
 		const controller = new AbortController();
-		setTimeout(() => controller.abort(), 30);
-		const result = await runCodex(createSseTestModel(), createCodexTestContext(), {
+		const stream = streamOpenAICodexResponses(createSseTestModel(), createCodexTestContext(), {
+			apiKey: createCodexTestToken(),
 			fetch: captureFetch(request => createNoProgressCodexSse(request.signal)),
 			signal: controller.signal,
 		});
+		for await (const event of stream) {
+			if (event.type === "toolcall_start") controller.abort();
+		}
+		const result = await stream.result();
 
 		expect(result.stopReason).toBe("aborted");
 		expect(result.errorMessage).not.toBe("OpenAI Codex SSE stream stalled while waiting for the next event");
@@ -1058,6 +1062,17 @@ describe("openai-codex streaming", () => {
 			expect(event.raw).toEqual([`: ws ← ${event.event}`, `event: ${event.event}`, `data: ${event.data}`]);
 			expect(JSON.parse(event.data)).toMatchObject({ type: event.event });
 		}
+	});
+
+	it("distinguishes an omitted Codex cache counter from an explicit miss without changing input accounting", async () => {
+		const usage = { input_tokens: 1200, output_tokens: 1, total_tokens: 1201 };
+		const omitted = await runCodexSseEvents([completed({ usage })]);
+		const miss = await runCodexSseEvents([
+			completed({ usage: { ...usage, input_tokens_details: { cached_tokens: 0 } } }),
+		]);
+		expect(omitted.result.usage).toMatchObject({ input: 1200, cacheRead: 0, cacheReadMissing: true });
+		expect(miss.result.usage).toMatchObject({ input: 1200, cacheRead: 0 });
+		expect(miss.result.usage.cacheReadMissing).toBeUndefined();
 	});
 
 	it("separates websocket terminal orchestration usage from prompt cache buckets", async () => {
@@ -2548,16 +2563,19 @@ describe("openai-codex streaming", () => {
 	});
 
 	it("waits for caller abort when a prewarmed websocket is silent before its first event", async () => {
-		const ws = installScriptedWebSocket(() => {});
-		const fetchMock = captureFetch();
 		const controller = new AbortController();
+		// Abort once the request is out and the client is waiting for its first event.
+		const ws = installScriptedWebSocket(() => {
+			setImmediate(() => controller.abort());
+		});
+		const fetchMock = captureFetch();
 		using options = wsSession("ws-idle-timeout-session", { fetch: fetchMock });
 		const model = createCodexTestModel(CHATGPT_BACKEND);
 		await prewarmOpenAICodexResponses(model, options);
-		setTimeout(() => controller.abort(), 30);
+		expect(ws.requests).toHaveLength(0);
 		const result = await runCodex(model, createCodexTestContext(), { ...options, signal: controller.signal });
 
-		expect(ws.requests.length).toBeGreaterThanOrEqual(1);
+		expect(ws.requests).toHaveLength(1);
 		expect(result.stopReason).toBe("aborted");
 		expect(fetchMock.requests).toHaveLength(0);
 	});
