@@ -21,7 +21,9 @@ describe("StepFun provider support", () => {
 		const byId = new Map(bundled.map(model => [model.id, model]));
 		// The stepfun taxonomy extracts no revision, so a revision-scoped rule would fall through to the
 		// neutral ladder and send efforts StepFun rejects; max_completion_tokens is silently ignored.
-		for (const model of bundled) {
+		// StepFun's own SKUs (class "stepfun"). A relayed foreign SKU such as
+		// deepseek-v4.1-flash keeps its lineage's provisional ladder.
+		for (const model of bundled.filter(candidate => candidate.identity?.class === "stepfun")) {
 			expect(model).toMatchObject({
 				reasoning: true,
 				thinking: { mode: "effort", efforts: STEPFUN_LADDER },
