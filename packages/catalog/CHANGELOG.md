@@ -22,6 +22,12 @@
 
 - Changed the default model to Claude Opus 5.6 on Anthropic, Cursor, Kilo, Vercel AI Gateway, OpenCode Console, LiteLLM and Bifrost, and to Claude Sonnet 5.6 on Command Code. The `slow` role now tries Opus 5.6 before Opus 5.5.
 
+## [19.9.0] - 2026-12-29
+
+### Added
+
+- The omp pass now lists fal’s image, speech, and video models under the `stencil/fal/` prefix.
+
 ## [19.8.16] - 2026-12-29
 
 ### Added
