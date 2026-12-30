@@ -73,14 +73,9 @@ export class RequestError extends Error {
 			uri === undefined ? undefined : { uri },
 		);
 	}
-	/**
-	 * Creates a not-found error for a session a request names that does not exist
-	 * or is not active on the connection. ACP requires `-32002` with
-	 * `data.sessionId` for those requests, and lets clients treat it as a
-	 * successful close/delete.
-	 */
+	/** Creates the error for a session ID the agent does not know. */
 	static sessionNotFound(sessionId: string): RequestError {
-		return new RequestError(-32002, "Resource not found", { sessionId });
+		return new RequestError(-32002, `Session not found: ${sessionId}`, { sessionId });
 	}
 	/**
 	 * Creates a session-busy error: the agent/session is already processing, so the
